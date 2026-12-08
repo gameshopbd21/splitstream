@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitStream — Solana Creator Payout Splitter</title>
+<meta name="description" content="Design, simulate, and export transparent revenue splits for Solana creator teams. Simulator only — no wallet connection, no signing, no mainnet transactions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="SplitStream home"><span class="brand-mark" aria-hidden="true">≋</span><span>Split<strong>Stream</strong></span></a>
+  <nav aria-label="Sections">
+    <a href="#studio">Studio</a><a href="#simulate">Simulate</a><a href="#export">Export</a><a href="#how">How it works</a>
+  </nav>
+  <span class="badge">Simulator · No signing</span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">PixelForge Studio · Colosseum Eternal prototype</p>
+      <h1>Every creator gets paid.<br><span>Automatically. Transparently.</span></h1>
+      <p class="lede">SplitStream lets a Solana game, music, or media team design a revenue split once, stress-test it against a year of income, and export a clean config — before a single real lamport moves.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#studio">Design my split</a>
+        <button class="btn ghost" id="heroPlay" type="button">▶ Run live simulation</button>
+      </div>
+      <ul class="trust">
+        <li>✓ No wallet connection</li><li>✓ No signing</li><li>✓ No mainnet transactions</li><li>✓ Works offline</li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-label="Example split summary">
+      <div class="hero-card-head"><span>Example · Indie game team</span><span class="live-dot">SIMULATED</span></div>
+      <div id="heroDonut" class="donut-wrap"></div>
+      <div id="heroLegend" class="legend"></div>
+      <div class="hero-stat"><span>Projected / year</span><strong id="heroYear">—</strong></div>
+    </div>
+  </section>
+
+  <section id="studio" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">01 · Split studio</p><h2>Who gets what?</h2></div>
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="game" class="chip active">🎮 Game team</button>
+        <button type="button" data-preset="music" class="chip">🎵 Music collab</button>
+        <button type="button" data-preset="dao" class="chip">🏛 DAO contributors</button>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <div>
+        <div id="recipients" class="recipients"></div>
+        <div class="row-actions">
+          <button id="addRecipient" class="btn small" type="button">+ Add recipient</button>
+          <button id="normalize" class="btn small ghost" type="button">Normalize to 100%</button>
+          <span id="totalPill" class="total-pill" role="status"></span>
+        </div>
+        <p class="hint">Wallet labels are display-only placeholders for the demo. Never paste a seed phrase or private key anywhere — SplitStream will never ask for one.</p>
+      </div>
+
+      <aside class="controls" aria-label="Revenue assumptions">
+        <h3>Revenue assumptions</h3>
+        <label>Monthly revenue (SOL)
+          <input id="monthlySol" type="number" min="0" step="0.1" value="120">
+        </label>
+        <label>SOL price (USD, for display)
+          <input id="solPrice" type="number" min="0" step="1" value="180">
+        </label>
+        <label>Monthly growth (%)
+          <input id="growth" type="number" min="-50" max="100" step="0.5" value="4">
+        </label>
+        <label>Payouts per month
+          <select id="payoutsPerMonth">
+            <option value="1">1 · Monthly</option>
+            <option value="4" selected>4 · Weekly</option>
+            <option value="30">30 · Daily</option>
+            <option value="120">120 · Per sale batch</option>
+          </select>
+        </label>
+        <label class="check"><input id="includeFees" type="checkbox" checked> Deduct simulated network fees (5,000 lamports / payout tx)</label>
+        <div class="fee-box" id="feeBox"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="simulate" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">02 · Simulation</p><h2>Twelve months, before you commit</h2></div>
+      <div class="row-actions">
+        <button id="playBtn" class="btn primary small" type="button">▶ Play incoming payments</button>
+        <button id="resetFeed" class="btn small ghost" type="button">Reset feed</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <article><span>Year revenue</span><strong id="kpiYearSol">—</strong><small id="kpiYearUsd">—</small></article>
+      <article><span>Simulated fees / year</span><strong id="kpiFees">—</strong><small id="kpiFeeShare">—</small></article>
+      <article><span>Recipients</span><strong id="kpiCount">—</strong><small id="kpiLargest">—</small></article>
+      <article><span>Fairness check</span><strong id="kpiFair">—</strong><small id="kpiFairNote">—</small></article>
+    </div>
+
+    <div class="sim-grid">
+      <div class="card">
+        <h3>Cumulative payouts by month</h3>
+        <div id="chart" class="chart" role="img" aria-label="Cumulative payout chart"></div>
+        <div id="chartLegend" class="legend inline"></div>
+      </div>
+      <div class="card">
+        <h3>Live payment feed <span class="muted">(simulated)</span></h3>
+        <ol id="feed" class="feed" aria-live="polite"></ol>
+        <p id="feedEmpty" class="hint">Press play — incoming sales are split instantly across your team, exactly as an on-chain splitter would route them.</p>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3>Payout table</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Recipient</th><th>Role</th><th>Share</th><th>Per payout</th><th>Per month</th><th>Per year</th><th>Year (USD)</th></tr></thead>
+        <tbody id="payoutBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="export" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">03 · Export</p><h2>Take the config with you</h2></div>
+      <div class="row-actions">
+        <button id="copyJson" class="btn small" type="button">Copy JSON</button>
+        <button id="downloadJson" class="btn primary small" type="button">Download splitstream.json</button>
+      </div>
+    </div>
+    <p class="lede small">A portable, human-readable split config a future Anchor program, multisig, or payout service could consume. This prototype exports data only — it does not create accounts or move funds.</p>
+    <pre id="jsonOut" tabindex="0" aria-label="Exported JSON config"></pre>
+    <p id="copyStatus" class="hint" role="status"></p>
+  </section>
+
+  <section id="how" class="panel how">
+    <p class="eyebrow">How it works</p>
+    <h2>From awkward spreadsheets to one shared rule</h2>
+    <div class="steps">
+      <article><b>1</b><h3>Agree the split</h3><p>Names, roles, and percentages in one place — everyone sees the same numbers.</p></article>
+      <article><b>2</b><h3>Simulate the year</h3><p>Growth, payout frequency, and network fees are modelled before anyone commits.</p></article>
+      <article><b>3</b><h3>Export the config</h3><p>JSON today; an audited on-chain splitter program is the roadmap, not a claim.</p></article>
+    </div>
+    <div class="scope">
+      <strong>Honest scope:</strong> SplitStream is a front-end simulator and planning tool. It does not connect a wallet, request signatures, hold funds, or send Solana transactions. SOL prices and fees are user-editable assumptions, not live market data.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>SplitStream · PixelForge Studio</span>
+  <span>Built for Colosseum Eternal · Simulator prototype</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
