@@ -25,6 +25,12 @@ python3 -m http.server 8000
 - **12-month simulation** — year revenue/fees KPIs, fairness/concentration check, cumulative payout chart per recipient, and a full payout table (per payout / month / year / USD).
 - **Live payment feed** — simulated incoming sales split instantly across the team, showing exactly how an on-chain splitter would route each payment.
 - **Export** — copy or download `splitstream.json`: recipients with basis-point shares, assumptions, and projections, ready for a future Anchor program, multisig, or payout service to consume.
+- **Money-flow theatre** — animated Sankey-style stream: revenue flows through glowing, width-proportional channels into each recipient, with moving payment particles.
+- **Fairness & whale-risk score** — 0–100 score from concentration (HHI), effective recipient count, largest/smallest share, with plain-English explanations and warnings.
+- **Payout calendar heatmap** — 12-month net-income heatmap showing growth, payout rhythm, and fee drag at a glance.
+- **A/B Scenario Lab** — save Scenario A, tweak the split, and instantly see per-person gains/losses plus fairness and fee deltas.
+- **Shareable split link** — the full config encodes into the URL hash; opening the link restores the exact split, no account or server needed.
+- **Print pitch one-pager** — one click prints a clean judge/investor one-pager with projection, fairness score, table, and honest scope.
 
 ## Honest scope
 

@@ -32,6 +32,17 @@ SplitStream turns the payout agreement into one shared, visual rule. A team ente
 2. **Simulate the year** — set monthly SOL revenue, growth, and payout frequency; SplitStream projects twelve months with fees deducted, charts cumulative earnings per recipient, flags concentrated splits, and plays a live feed of simulated incoming sales being split instantly.
 3. **Export the config** — copy or download `splitstream.json` with recipients, basis-point shares, assumptions, and projections.
 
+## What makes SplitStream different
+
+Most hackathon payout tools show a form and a table. SplitStream is built as a negotiation and trust experience:
+
+- **Money-flow theatre:** an animated Sankey-style stream shows revenue splitting at the source, channel width proportional to share, with payment particles flowing to each recipient.
+- **Fairness & whale-risk score:** a 0–100 score (concentration/HHI, effective recipients, largest/smallest share) explains in plain English whether one wallet dominates or a contributor's share is merely symbolic.
+- **A/B Scenario Lab:** save a split as Scenario A, change anything, and see exactly who gains/loses, plus fairness and fee deltas — teams argue with numbers, not each other.
+- **Payout calendar heatmap:** twelve months of net income, growth, payout rhythm, and fee drag in one glanceable view.
+- **Shareable split link:** the entire agreement encodes into the URL hash; anyone opening it sees the identical split — transparency without accounts or a server.
+- **Print pitch one-pager:** a judge-ready summary generated from the live model.
+
 ## Why Solana
 
 Near-zero fees change payout design: instead of monthly manual batches, every sale can be split at the moment it lands. SplitStream's fee model makes that advantage concrete and measurable for non-technical creators, and its export format is designed for an Anchor-based splitter program as the next step.
@@ -46,7 +57,7 @@ This prototype is a **simulator and planning tool**. It does not connect a walle
 2. Drag a share slider; watch the donut, table, and chart update; normalize to 100%. (20s)
 3. Change payout frequency from monthly to per-sale-batch; point at the tiny simulated fee share. (20s)
 4. Press play on the live payment feed; incoming sales split across the team in real time. (20s)
-5. Export `splitstream.json`; close on the tagline and honest-scope roadmap. (15s)
+5. Save Scenario A, drag a slider to show A/B deltas, copy the shareable split link, export `splitstream.json`; close on the tagline and honest-scope roadmap. (20s)
 
 ## Links (fill at submission)
 

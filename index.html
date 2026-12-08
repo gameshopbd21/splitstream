@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="#top" aria-label="SplitStream home"><span class="brand-mark" aria-hidden="true">≋</span><span>Split<strong>Stream</strong></span></a>
   <nav aria-label="Sections">
-    <a href="#studio">Studio</a><a href="#simulate">Simulate</a><a href="#export">Export</a><a href="#how">How it works</a>
+    <a href="#studio">Studio</a><a href="#flow">Money flow</a><a href="#simulate">Simulate</a><a href="#compare">Compare</a><a href="#export">Export</a>
   </nav>
   <span class="badge">Simulator · No signing</span>
 </header>
@@ -25,6 +25,7 @@
       <div class="hero-actions">
         <a class="btn primary" href="#studio">Design my split</a>
         <button class="btn ghost" id="heroPlay" type="button">▶ Run live simulation</button>
+        <button class="btn ghost" id="copyShareTop" type="button">🔗 Copy shareable split</button>
       </div>
       <ul class="trust">
         <li>✓ No wallet connection</li><li>✓ No signing</li><li>✓ No mainnet transactions</li><li>✓ Works offline</li>
@@ -84,6 +85,15 @@
     </div>
   </section>
 
+  <section id="flow" class="panel flow-panel">
+    <div class="panel-head"><div><p class="eyebrow">Money-flow theatre</p><h2>Watch one sale become everyone's payday</h2></div><span class="badge">Animated · Simulated</span></div>
+    <div id="flowViz" class="flow-viz" role="img" aria-label="Animated money flow from revenue source to recipients"></div>
+    <div class="insight-grid">
+      <article class="card score-card"><h3>Fairness & whale-risk score</h3><div id="fairScore"></div><div id="fairExplain" class="explain"></div></article>
+      <article class="card"><h3>Payout calendar heatmap</h3><p class="hint">Each cell is a month. Brighter = more net SOL after simulated fees; dots show payout rhythm.</p><div id="heatmap" class="heatmap"></div><div id="heatmapNote" class="hint"></div></article>
+    </div>
+  </section>
+
   <section id="simulate" class="panel">
     <div class="panel-head">
       <div><p class="eyebrow">02 · Simulation</p><h2>Twelve months, before you commit</h2></div>
@@ -122,17 +132,27 @@
     </div>
   </section>
 
+  <section id="compare" class="panel">
+    <div class="panel-head"><div><p class="eyebrow">Scenario lab</p><h2>A/B: argue with numbers, not each other</h2></div>
+    <div class="row-actions"><button id="saveScenarioA" class="btn primary small" type="button">Save current as Scenario A</button><button id="clearScenarioA" class="btn small ghost" type="button">Clear A</button></div></div>
+    <p class="lede small">Save a split as A, then change sliders or revenue. SplitStream instantly shows who gains, who loses, and whether fairness improves — the negotiation tool spreadsheets never gave creator teams.</p>
+    <div id="compareOut" class="compare-out"><p class="hint">No Scenario A saved yet. Press “Save current as Scenario A”, then tweak the split.</p></div>
+  </section>
+
   <section id="export" class="panel">
     <div class="panel-head">
       <div><p class="eyebrow">03 · Export</p><h2>Take the config with you</h2></div>
       <div class="row-actions">
         <button id="copyJson" class="btn small" type="button">Copy JSON</button>
         <button id="downloadJson" class="btn primary small" type="button">Download splitstream.json</button>
+        <button id="copyShare" class="btn small ghost" type="button">Copy share link</button>
+        <button id="printPager" class="btn small ghost" type="button">Print pitch one-pager</button>
       </div>
     </div>
     <p class="lede small">A portable, human-readable split config a future Anchor program, multisig, or payout service could consume. This prototype exports data only — it does not create accounts or move funds.</p>
     <pre id="jsonOut" tabindex="0" aria-label="Exported JSON config"></pre>
     <p id="copyStatus" class="hint" role="status"></p>
+    <div id="onePager" class="one-pager" aria-label="Printable pitch one pager"></div>
   </section>
 
   <section id="how" class="panel how">
